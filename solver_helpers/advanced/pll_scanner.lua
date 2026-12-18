@@ -18,22 +18,22 @@ function PLLScanner:new()
     return obj
 end
 
+function PLLScanner:_scanRow(face)
+    local result = {}
+    for _,elem in pairs(face[1]) do
+        table.insert(result, self.hmap[elem])
+    end
+    return table.concat(result, "")
+end
+
 function PLLScanner:scanPLL(cube)
-    local result = ""
-    for _,elem in pairs(cube.front[1]) do
-        result = result..self.hmap[elem]
-    end
-    result = result.."_"
-    for _,elem in pairs(cube.right[1]) do
-        result = result..self.hmap[elem]
-    end
-    result = result.."_"
-    for _,elem in pairs(cube.back[1]) do
-        result = result..self.hmap[elem]
-    end
-    result = result.."_"
-    for _,elem in pairs(cube.left[1]) do
-        result = result..self.hmap[elem]
-    end
-    return result
+    local result = {}
+    table.insert(result, self:_scanRow(cube.front))
+    table.insert(result, "_")
+    table.insert(result, self:_scanRow(cube.right))
+    table.insert(result, "_")
+    table.insert(result, self:_scanRow(cube.back))
+    table.insert(result, "_")
+    table.insert(result, self:_scanRow(cube.left))
+    return table.concat(result, "")
 end

@@ -28,33 +28,33 @@ end
 -------------------------------
 
 function CubePrinter:_printRowUpDown(row)
-    local content = ""
+    local content = {}
     for i = 1,#row do
-        content = content.." "
+        table.insert(content, " ")
     end
     for _,elem in pairs(row) do
-        content = content..self.hmapColors[elem]
+        table.insert(content, self.hmapColors[elem])
     end
-    content = content.."\n"
-    return content
+    table.insert(content, "\n")
+    return table.concat(content, "")
 end
 
 function CubePrinter:_printRowLFRB(rowL, rowF, rowR, rowB)
-    local content = ""
+    local content = {}
     for _,elem in pairs(rowL) do
-        content = content..self.hmapColors[elem]
+        table.insert(content, self.hmapColors[elem])
     end
     for _,elem in pairs(rowF) do
-        content = content..self.hmapColors[elem]
+        table.insert(content, self.hmapColors[elem])
     end
     for _,elem in pairs(rowR) do
-        content = content..self.hmapColors[elem]
+        table.insert(content, self.hmapColors[elem])
     end
     for _,elem in pairs(rowB) do
-        content = content..self.hmapColors[elem]
+        table.insert(content, self.hmapColors[elem])
     end
-    content = content.."\n"
-    return content
+    table.insert(content, "\n")
+    return table.concat(content, "")
 end
 
 ----------------------------
@@ -62,20 +62,20 @@ end
 ----------------------------
 
 function CubePrinter:print(cube)
-    local content = ""
+    local content = {}
     local size = #cube.front
     for _,row in pairs(cube.up) do
-        content = content..self:_printRowUpDown(row)
+        table.insert(content, self:_printRowUpDown(row))
     end
     for i = 1,size do
         local rowL = cube.left[i]
         local rowF = cube.front[i]
         local rowR = cube.right[i]
         local rowB = cube.back[i]
-        content = content..self:_printRowLFRB(rowL, rowF, rowR, rowB)
+        table.insert(content, self:_printRowLFRB(rowL, rowF, rowR, rowB))
     end
     for _,row in pairs(cube.down) do
-        content = content..self:_printRowUpDown(row)
+        table.insert(content, self:_printRowUpDown(row))
     end
-    print(content)
+    print(table.concat(content, ""))
 end

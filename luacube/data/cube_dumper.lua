@@ -15,23 +15,26 @@ end
 -----------------------------------
 
 function CubeDumper:_dumpRow(row)
-    local content = "[ "
+    local content = {"[ "}
     for _,elem in pairs(row) do
-        content = content.."\""..elem.."\", "
+        local e = {"\"", elem, "\""}
+        table.insert(content, table.concat(e, "") )
+        table.insert(content, ", ")
     end
-    content = content:sub(1,-3) -- remove 2 last chars
-    content = content.." ], "
-    return content
+    table.remove(content)
+    table.insert(content, " ]")
+    return table.concat(content, "")
 end
 
 function CubeDumper:_dumpFace(face, name)
-    local content = "\""..name.."\": [ "
+    local content = {"\"", name, "\": [ "}
     for _,row in pairs(face) do
-        content = content..self:_dumpRow(row)
+        table.insert(content, self:_dumpRow(row))
+        table.insert(content, ", ")
     end
-    content = content:sub(1,-3) -- remove 2 last chars
-    content = content.." ],\n"
-    return content
+    table.remove(content)
+    table.insert(" ]")
+    return table.concat(content, "")
 end
 
 -----------------------------------
@@ -39,14 +42,18 @@ end
 -----------------------------------
 
 function CubeDumper:dump(cube) -- cube nil ???
-    local content = "{\n"
-    content = content..self:_dumpFace(cube.back, "back")
-    content = content..self:_dumpFace(cube.up, "up")
-    content = content..self:_dumpFace(cube.front, "front")
-    content = content..self:_dumpFace(cube.left, "left")
-    content = content..self:_dumpFace(cube.right, "right")
-    content = content..self:_dumpFace(cube.down, "down")
-    content = content:sub(1,-3)
-    content = content.."\n}\n"
-    return content
+    local content = {"{\n"}
+    table.insert(content, self:_dumpFace(cube.back, "back"))
+    table.insert(content, ",\n")
+    table.insert(content, self:_dumpFace(cube.up, "up"))
+    table.insert(content, ",\n")
+    table.insert(content, self:_dumpFace(cube.front, "front"))
+    table.insert(content, ",\n")
+    table.insert(content, self:_dumpFace(cube.left, "left"))
+    table.insert(content, ",\n")
+    table.insert(content, self:_dumpFace(cube.right, "right"))
+    table.insert(content, ",\n")
+    table.insert(content, self:_dumpFace(cube.down, "down"))
+    table.insert(content, "\n}\n")
+    return table.concat(content, "")
 end

@@ -10,12 +10,12 @@ function CrownCaster:new()
 end
 
 function CrownCaster:cast(crown)
-    local result = ""
+    local result = {}
     for _,row in pairs(crown) do
         for _,elem in pairs(row) do
-            result = result..(elem=="yellow" and "T" or "F")
+            table.insert(result, (elem=="yellow" and "T" or "F"))
         end
-        result = result.."_"
+        table.insert(result, "_")
     end
-    return result
+    return table.concat(result, "")
 end

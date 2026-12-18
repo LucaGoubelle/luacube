@@ -22,18 +22,17 @@ function CentersCaster:_getActualFace(cube, face)
 end
 
 function CentersCaster:_getStringCenters(colorToFilter, centers)
-    local content = ""
+    local content = {}
     for _, row in pairs(centers) do
         for _, elem in pairs(row) do
-            content = content .. (elem==colorToFilter and "T" or "F")
+            table.insert(content, (elem==colorToFilter and "T" or "F"))
         end
     end
-    return content
+    return table.concat(content, "")
 end
 
 function CentersCaster:_extractCenters(actualFace)
-    local centers = {}
-    return centers
+    return {}
 end
 
 function CentersCaster:cast(cube, face, colorToFilter)
